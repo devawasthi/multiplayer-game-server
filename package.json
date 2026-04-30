@@ -1,0 +1,39 @@
+{
+  "name": "multiplayer-game-server",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "multiplayer-backend",
+    "multiplayer-frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev:backend": "npm run dev --workspace=multiplayer-backend",
+    "dev:frontend": "npm run dev --workspace=multiplayer-frontend",
+    "build:backend": "npm run build --workspace=multiplayer-backend",
+    "build:frontend": "npm run build --workspace=multiplayer-frontend",
+    "build:all": "npm run build:backend && npm run build:frontend",
+    "lint:backend": "cd multiplayer-backend && npm run lint",
+    "lint:frontend": "npm run lint --workspace=multiplayer-frontend",
+    "type-check:frontend": "npm run type-check --workspace=multiplayer-frontend",
+    "test:all": "echo 'No tests configured yet'",
+    "clean": "rm -rf node_modules multiplayer-backend/node_modules multiplayer-frontend/node_modules multiplayer-backend/dist multiplayer-frontend/dist"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USERNAME/multiplayer-game-server.git"
+  },
+  "keywords": [
+    "multiplayer",
+    "games",
+    "socketio",
+    "react",
+    "redis"
+  ],
+  "author": "",
+  "license": "MIT"
+}
