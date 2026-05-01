@@ -1,0 +1,12 @@
+{
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "RageQuit Night",
+        "supportEmail": "singh.anshuman.singh8@gmail.com"
+      }
+    }
+  }
+}
