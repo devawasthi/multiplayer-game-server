@@ -71,19 +71,26 @@ VITE_FIREBASE_PROJECT_ID=your-firebase-project-id
 
 ## Public Hosting Notes
 
+For detailed deployment instructions, see:
+- **Render deployment (recommended)**: [BACKEND_RENDER_GUIDE.md](./BACKEND_RENDER_GUIDE.md) - Step-by-step guide for deploying both frontend and backend on Render
+- **General deployment options**: [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) - Covers Vercel, Render, and other platforms
+
 Deploy the app as three services:
 
-- Frontend static app: Vercel, Netlify, Cloudflare Pages, or Firebase Hosting
+- Frontend static app: Render, Vercel, Netlify, Cloudflare Pages, or Firebase Hosting
 - Backend Node/WebSocket service: Render, Railway, Fly.io, Google Cloud Run, AWS ECS, or similar
 - Redis: Upstash, Redis Cloud, Railway Redis, Render Redis, or another managed Redis provider
 
 Production backend env should use the managed Redis URL and the deployed frontend origin:
 
 ```env
+NODE_ENV=production
 REDIS_URL=rediss://your-managed-redis-url
+UPSTASH_REDIS_REST_URL=https://your-upstash-url.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your-upstash-token
 CORS_ORIGIN=https://your-frontend-domain.com
 FIREBASE_PROJECT_ID=your-firebase-project-id
-GOOGLE_APPLICATION_CREDENTIALS=/path/to/serviceAccountKey.json
+FIREBASE_SERVICE_ACCOUNT_JSON={"type":"service_account"...}
 ```
 
 Production frontend env should point at the deployed backend:
